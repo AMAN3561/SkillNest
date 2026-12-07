@@ -49,6 +49,23 @@ You need Git, Node.js with npm, and a running MongoDB instance. The steps below 
    {"success":true,"data":[]}
    ```
 
+## Course checkout integration tests
+
+The [checkout tests](test/course-checkout.test.js) sign in a student through the local API, send HTTP requests to the payment route and read back the enrollment records from a temporary MongoDB instance. The Razorpay order call uses a test double. No gateway account, payment or project `.env` is required.
+
+- For a new course priced at ₹499, checkout asks Razorpay for one INR order of 49,900 paise with the correct course and student IDs. Creating the order leaves enrollment pending.
+- For a course the student already owns, checkout returns `success: false`, makes zero gateway calls and preserves the existing enrollment.
+
+From the repository root, run:
+
+```sh
+cd backend
+npm ci
+npm run test:checkout
+```
+
+Use Node.js 22 or newer. The first run may download the MongoDB binary.
+
 ## Configure additional features
 
 Add the variables for the features you want to exercise to `backend/.env`, then restart the API. Keep credentials local. The backend's `.gitignore` already excludes this file.
